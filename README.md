@@ -1,25 +1,26 @@
 
-Installation information
-=======
+# Tycoon Modpack Mod
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+A multiplayer tycoon prototype for Minecraft 1.21.1 and NeoForge. Shop, account,
+inventory, and delivery operations run on the server and persist with the world.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+## Player commands
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+- `/tycoon account` — create or view your account. New accounts start with 100 coins.
+- `/tycoon open <name>` and `/tycoon close` — open or close your player-run shop.
+- `/tycoon shops` — list shops that are currently open.
+- `/tycoon sell <price>` — list all food items in your main hand at the per-item price.
+- `/tycoon collect <item_id>` — retrieve up to one stack of your listed stock.
+- `/tycoon order <item_id> <quantity>` — order up to one stack from the supply service
+  for 2 coins per item.
+- `/tycoon deliver <shop_name> <item_id> <quantity>` — buy available stock from
+  another open shop. Payment is transferred to the shop owner's account and the
+  purchased items are delivered directly to the buyer's inventory.
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Use namespaced item identifiers such as `minecraft:bread`. The prototype has no
+NPCs; sales are player-to-player and all transactions are validated by the server.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## Development
+
+Build with `./gradlew build` using Java 21. NeoForge documentation:
+https://docs.neoforged.net/
